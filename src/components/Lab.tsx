@@ -57,8 +57,8 @@ export function Lab({ lang, state, change }: ChapterProps) {
         ? 'A nota de exemplo já está no banco. Tente lançá-la de novo.'
         : 'This sample invoice already exists. Try sending it again.'
       : pt
-        ? 'Envie uma nota fiscal fictícia e acompanhe o caminho dos dados.'
-        : 'Submit a fictional invoice and follow the data.'
+        ? 'Envie uma nota fictícia e veja o que acontece depois do clique.'
+        : 'Send a sample invoice and see what happens after the click.'
   return (
     <div className="lab">
       <p className="subtle">

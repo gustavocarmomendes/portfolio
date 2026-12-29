@@ -52,10 +52,10 @@ for (const [width, height] of [
     await expect(page.locator('body')).toHaveClass(/webgl/)
     await expect(page.locator('#trajetoria [data-active-model]')).toHaveCount(1)
     const titles = [
-      'Meus primeiros passos em Java',
-      'Estágio e graduação',
-      'Efetivação na Multiloja',
-      'Meu dia a dia',
+      'Quero ser programador.',
+      'Será que vou ficar?',
+      'Sou programador.',
+      'Minha vez de ajudar.',
     ]
     await scrollToPoint(page, 'trajetoria', 1 / 6)
     await expect
@@ -65,7 +65,7 @@ for (const [width, height] of [
       .toBeLessThan(0.05)
     for (const n of [0, 1, 2, 3, 1, 0]) {
       await scrollToPoint(page, 'trajetoria', n / 3)
-      await expect(page.locator('.memory h2')).toHaveText(titles[n] + '.')
+      await expect(page.locator('.memory h2')).toHaveText(titles[n])
       await expect(page.locator('.memories')).toHaveCSS('opacity', '1')
       await expect(page.locator('.stops button').nth(n)).toHaveAttribute('aria-pressed', 'true')
       await expect(page.locator('.timeline')).toBeInViewport({ ratio: 0.98 })
@@ -173,16 +173,27 @@ test('a apresentação mostra tecnologias, as duas galerias, o Lab e termina em 
   await page.clock.pauseAt(new Date(+start + 30000))
   await page.getByRole('button', { name: 'Assistir à história' }).click()
   const current = page.locator('.portfolio')
-  await page.clock.runFor(37000)
+  // Check what a visitor can actually read during each stop, not just the scroll offset.
+  for (const [seconds, caption] of [
+    [22, 'meu primo Bruno'],
+    [11, 'não iam me efetivar'],
+    [11, 'a frase que eu sonhava dizer'],
+    [11, 'oriento um estagiário'],
+  ] as const) {
+    await page.clock.runFor(seconds * 1000)
+    await expect(current).toHaveAttribute('data-current', '2')
+    await expect(page.locator('.memory p')).toContainText(caption)
+    await expect(page.locator('.memories')).toHaveCSS('opacity', '1')
+  }
   await expect(page.locator('.memory time')).toHaveText('Hoje')
-  await page.clock.runFor(8000)
+  await page.clock.runFor(10000)
   await expect(current).toHaveAttribute('data-current', '3')
-  await page.clock.runFor(20000)
+  await page.clock.runFor(26000)
   await expect(current).toHaveAttribute('data-current', '4')
   await expect(page.locator('.switch [aria-pressed=true]')).toHaveText('Pessoais')
-  await page.clock.runFor(11000)
+  await page.clock.runFor(17000)
   await expect(page.locator('.switch [aria-pressed=true]')).toHaveText('Corporativos')
-  await page.clock.runFor(17750)
+  await page.clock.runFor(21000)
   await expect(current).toHaveAttribute('data-current', '5')
   await expect(page.getByRole('status')).toContainText('Regras de negócio')
   await page.clock.runFor(5000)

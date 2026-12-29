@@ -34,7 +34,7 @@ Abra [localhost:3000](http://localhost:3000). Se a porta estiver ocupada, use o 
 
 A experiência abre com as animações ativas. A rolagem e o menu levam a câmera pelo mesmo percurso nos dois sentidos. Mesmo entre seções distantes, é possível ver as cenas intermediárias e mudar de destino durante o movimento.
 
-**Assistir à história** percorre as sete seções em cerca de 1 min 44 s. Depois da trajetória, a apresentação passa pelas quatro áreas de tecnologias, pelos projetos pessoais e corporativos, demonstra as seis etapas da API no Lab e termina em Contato.
+**Assistir à história** percorre as sete seções em cerca de 2 min 20 s. Depois da trajetória, a apresentação passa pelas quatro áreas de tecnologias, pelos projetos pessoais e corporativos, demonstra as seis etapas da API no Lab e termina em Contato.
 
 Rolar a página, tocar na cena ou escolher uma seção pausa a reprodução. Use **Continuar** no rodapé para retomar do ponto em que a página ficou. Se você apenas pausou, o tempo de leitura restante é preservado. O botão **×** encerra a apresentação.
 

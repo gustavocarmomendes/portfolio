@@ -20,11 +20,13 @@ function makeTour() {
       visit(section, i / Math.max(1, count - 1), i === 0 ? 1.9 : travel, hold)
   }
   visit(0, 0, 0.34, 0)
-  visit(1, 0, 1.81, 0.6)
-  visit(1, 1, 7.2, 1.2)
-  gallery(2, milestones.length, 1.7, 5.9)
-  gallery(3, layers.length, 1.15, 3.6)
-  gallery(4, projectCount, 0.95, 2.75)
+  // The opening story spans both views of the core. Allow time to read
+  // each memory while the camera is steady, before its caption fades.
+  visit(1, 0, 1.81, 2.4)
+  visit(1, 1, 9.2, 2.6)
+  gallery(2, milestones.length, 1.7, 9.25)
+  gallery(3, layers.length, 1.15, 5)
+  gallery(4, projectCount, 0.95, 4.35)
   visit(5, 0, 1.9, 0.9)
   for (let i = 1; i < stages.length; i++)
     visit(5, i / (stages.length - 1), 1.25, i === stages.length - 1 ? 2.1 : 0)

@@ -9,8 +9,8 @@ export const layers: Layer[] = [
     tools: [
       tool(
         'C#',
-        'Em C#, implemento regras de negócio em APIs e serviços. Uma delas define quando um produto pode seguir para aprovação.',
-        'I implement business rules in C# APIs and services. One example is deciding when a product is ready for approval.',
+        'Aprendi a programar em Java. Hoje uso C# na Multiloja para definir, por exemplo, quando um produto pode seguir para aprovação.',
+        'I started with Java. Today at Multiloja, I use C# to define rules such as when a product is ready for approval.',
       ),
       tool(
         '.NET Framework',
@@ -49,8 +49,8 @@ export const layers: Layer[] = [
     tools: [
       tool(
         'React',
-        'No laboratório deste site, uso o estado do React para sincronizar a etapa do processo, o resultado e os controles da simulação.',
-        'In this site’s lab I use React state to keep the processing stage, result and simulation controls in sync.',
+        'Meu gosto por criar telas continua aqui. No Lab, uso o estado do React para mostrar cada etapa de uma requisição.',
+        'I still love designing interfaces. In the Lab, I use React state to show each step of a request.',
       ),
       tool(
         'Next.js',
@@ -84,8 +84,8 @@ export const layers: Layer[] = [
     tools: [
       tool(
         'PostgreSQL',
-        'Uso tabelas relacionais, restrições e transações para preservar a integridade dos dados de negócio.',
-        'I use relational tables, constraints and transactions to preserve business data integrity.',
+        'O que acontece se alguém clicar duas vezes em Salvar? Uma restrição de unicidade pode impedir um registro duplicado.',
+        'What if someone clicks Save twice? A unique constraint can prevent a duplicate record.',
       ),
       tool(
         'SQL',
@@ -109,8 +109,8 @@ export const layers: Layer[] = [
     tools: [
       tool(
         'APIs REST',
-        'Integro sistemas por HTTP, mapeando campos, validando respostas e tratando falhas de comunicação.',
-        'I integrate systems over HTTP by mapping fields, validating responses and handling communication failures.',
+        'Ao integrar um sistema ao ERP, também penso em quem está esperando. Se a comunicação falhar, é seguro tentar de novo?',
+        'When I connect an application to an ERP, I think about the person waiting. If the request fails, is it safe to retry?',
       ),
       tool(
         'RabbitMQ',

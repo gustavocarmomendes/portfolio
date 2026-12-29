@@ -29,14 +29,17 @@ export const intro = t(
 )
 export const about = [
   t(
-    'Desde criança, adoro tecnologia. Criava artes no Photoshop, editava vídeos e explorava o 3D no Cinema 4D.',
-    'I grew up creating art in Photoshop, editing videos and exploring 3D in Cinema 4D.',
+    'Quando criança, eu criava artes no Photoshop, editava vídeos e aprendia a fazer cenas em 3D no Cinema 4D.',
+    'As a kid, I made graphics in Photoshop, edited videos and taught myself to build 3D scenes in Cinema 4D.',
   ),
   t(
-    'Hoje prefiro o back-end, mas também gosto de criar telas. O design me ensinou a pensar no que a pessoa precisa ver primeiro.',
-    'I love back-end work and enjoy building interfaces too. Design taught me to think about what users need to see first.',
+    'Se eu pudesse mostrar este site àquele garoto, começaria pela tecla Enter. Ele ia querer saber como fiz as molas se mexerem.',
+    'If I could show that kid this site, I’d start with the Enter key. He’d want to know how I made the springs move.',
   ),
-  t('Nas horas livres, jogo online e vejo animes.', 'Off the clock, I enjoy online games and anime.'),
+  t(
+    'Hoje, o que eu mais gosto de programar é o que acontece depois do clique.',
+    'These days, my favorite part to build is what happens after the click.',
+  ),
 ]
 
 const permanentOffer = t(
@@ -47,34 +50,39 @@ const permanentOffer = t(
 export const milestones = [
   {
     date: t('Começo', 'Start'),
-    title: t('Meus primeiros passos em Java', 'My first steps in Java'),
+    title: t('Quero ser programador', 'I want to be a developer'),
     text: t(
-      'Meu primo Bruno me apresentou à programação. Trabalhei como auxiliar de manutenção para pagar os estudos e aprendi a programar em Java.',
-      'My cousin Bruno introduced me to programming. I worked as a maintenance assistant to pay for my studies and learned to code in Java.',
+      'Esse sonho começou quando meu primo Bruno me mostrou o que um desenvolvedor fazia. Trabalhei como auxiliar de manutenção para pagar os estudos e aprendi a programar em Java.',
+      'It started when my cousin Bruno showed me what a developer did. I worked as a maintenance assistant to pay for school and learned to write my first programs in Java.',
     ),
   },
   {
     date: t('2024', '2024'),
-    title: t('Estágio e graduação', 'Internship and graduation'),
+    title: t('Será que vou ficar', 'Will they keep me on'),
+    punctuation: '?',
     text: t(
-      'Em agosto, entrei na Multiloja como estagiário. Naquele ano, concluí Análise e Desenvolvimento de Sistemas no Senac Paraná.',
-      'In August, I joined Multiloja as an intern. That same year, I earned my degree in Systems Analysis and Development at Senac Paraná.',
+      'Em agosto, comecei o estágio na Multiloja. Era o ano da minha formatura no Senac Paraná. Mesmo recebendo outras propostas, eu achava que não iam me efetivar ali.',
+      'I joined Multiloja as an intern in August, the year I graduated from Senac Paraná. Even with other offers coming in, I didn’t think I’d get to stay.',
     ),
   },
   {
     date: t('Nov 2024', 'Nov 2024'),
-    title: t('Efetivação na Multiloja', 'Joining the team full-time'),
+    title: t('Sou programador', 'I’m a developer'),
     text: t(
-      permanentOffer.pt + ' Em janeiro de 2025, comecei como desenvolvedor júnior.',
-      permanentOffer.en + ' I started as a junior developer in January 2025.',
+      'Era a frase que eu sonhava dizer. ' +
+        permanentOffer.pt +
+        ' Em janeiro de 2025, comecei como desenvolvedor júnior.',
+      'I could finally say it. ' +
+        permanentOffer.en +
+        ' In January 2025, I started as a junior developer.',
     ),
   },
   {
     date: t('Hoje', 'Today'),
-    title: t('Meu dia a dia', 'My work today'),
+    title: t('Minha vez de ajudar', 'My turn to help'),
     text: t(
-      'Crio sistemas e melhoro aplicações legadas, da primeira ideia à entrega. Aprendo melhor programando. Hoje curso a pós em Java Applied Engineering na UNIPDS.',
-      'I plan and build new software and improve legacy applications. I learn best by writing code. I’m studying Java Applied Engineering at UNIPDS as a postgraduate student.',
+      'Continuo aprendendo na pós em Java Applied Engineering na UNIPDS. Quando oriento um estagiário, lembro de como uma conversa com o Bruno mudou a minha vida.',
+      'I’m studying Java Applied Engineering at UNIPDS. When I mentor an intern, I think of how one conversation with Bruno changed my life.',
     ),
   },
 ]

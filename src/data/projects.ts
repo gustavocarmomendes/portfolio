@@ -20,8 +20,8 @@ export const featured: FeaturedProject[] = [
     repo: 'Time-Manager-Project',
     title: t('Controle de tempo', 'Time manager'),
     description: t(
-      'Um cronômetro de trabalho com histórico por projeto.',
-      'A work timer with a history for each project.',
+      'Aprendi a calcular intervalos em Java criando um cronômetro que guarda o histórico de cada projeto.',
+      'I learned to calculate time intervals in Java by building a timer that keeps a history for each project.',
     ),
     problem: t(
       'Como saber quanto tempo uma tarefa levou sem anotar e subtrair horários à mão?',
@@ -44,8 +44,8 @@ export const featured: FeaturedProject[] = [
     repo: 'Fish-sale-Project',
     title: t('Caixa de peixaria', 'Fish market register'),
     description: t(
-      'Registro de vendas e acompanhamento do caixa diário de uma peixaria.',
-      'Sales entry and a running daily total for a fish market.',
+      'Em equipe, criamos um caixa que atualiza o total do dia a cada venda de peixe.',
+      'My team and I built a cash register that updates the daily total after each sale.',
     ),
     problem: t(
       'Cada venda depende do produto, do preço e da quantidade. O caixa precisa refletir o total a cada lançamento.',
@@ -68,8 +68,8 @@ export const featured: FeaturedProject[] = [
     repo: 'Athlete-Registration-And-Visualization-Project',
     title: t('Cadastro de atletas', 'Athlete registry'),
     description: t(
-      'Projeto acadêmico para cadastrar e consultar jogadores de basquete.',
-      'A college project for registering and looking up basketball players.',
+      'O Atleta.java no notebook da minha trajetória é uma lembrança deste cadastro de jogadores de basquete que fiz na faculdade.',
+      'The Atleta.java file on the laptop in my story is a nod to this basketball player registry I built in college.',
     ),
     problem: t(
       'O exercício pedia uma forma de organizar dados de identificação, medidas e informações esportivas de cada atleta.',

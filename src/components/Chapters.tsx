@@ -79,7 +79,7 @@ function Timeline({ lang, state, jump }: JourneyProps) {
           <time>{active.date[lang]}</time>
           <h2>
             {active.title[lang]}
-            <em>.</em>
+            <em>{active.punctuation ?? '.'}</em>
           </h2>
           <p>{active.text[lang]}</p>
         </div>
