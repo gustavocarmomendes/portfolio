@@ -1,0 +1,576 @@
+/* Native sticky tracks. Each spacer supplies the distance spent on its model. */
+[data-track] {
+  position: relative;
+  overflow-anchor: none;
+}
+[data-track]::after {
+  content: '';
+  display: block;
+  height: var(--travel, 0px);
+  pointer-events: none;
+}
+[data-track='core'] {
+  --travel: 79svh;
+}
+[data-track='career'] {
+  --travel: 400svh;
+}
+[data-track='stack'] {
+  --travel: 118svh;
+}
+[data-track='projects'] {
+  --travel: 108svh;
+}
+[data-track='lab'] {
+  --travel: 54svh;
+}
+.copy,
+.key-action span,
+.fallback {
+  opacity: var(--visibility, 1);
+}
+.chapter .copy {
+  transform: translate3d(0, var(--drift, 0px), 0);
+}
+.webgl .chapter[data-outgoing] :is(.copy, .stage) * {
+  pointer-events: none;
+}
+.chapter:has(:focus-visible) .copy {
+  opacity: 1;
+}
+/* With no WebGL keep the actual document readable throughout each crossing. */
+.no-gl .chapter .copy,
+.no-gl .fallback,
+.no-gl .key-action span {
+  opacity: 1;
+}
+.no-gl .chapter .copy {
+  transform: none;
+}
+.no-gl .portfolio .fallback {
+  animation: float 5.5s ease-in-out infinite alternate;
+}
+@keyframes float {
+  from {
+    transform: translateY(-1.2%) rotate(-1.2deg);
+  }
+  to {
+    transform: translateY(1.2%) rotate(1.2deg);
+  }
+}
+.signature {
+  font-size: clamp(64px, min(8.55vw, 14.9svh), 154px);
+  line-height: 0.926;
+  font-weight: 570;
+  letter-spacing: -0.077em;
+  margin-left: -0.049em;
+}
+.signature span {
+  display: block;
+  padding: 0 0.12em 0.11em 0;
+  margin-bottom: -0.11em;
+  width: max-content;
+}
+.signature span + span {
+  color: #dfdeea;
+}
+.intro {
+  font-size: clamp(16px, 1.28vw, 22px);
+  line-height: 1.57;
+  margin-top: clamp(24px, 4svh, 42px);
+  color: #c2c1ce;
+  max-width: min(92%, 44ch);
+  text-wrap: pretty;
+  letter-spacing: -0.016em;
+}
+.scene-0 .kicker {
+  color: #c6b3ff;
+}
+.primary svg.play-icon {
+  width: 15px;
+  height: 15px;
+}
+.scene-0 .actions {
+  margin-top: clamp(24px, 3.6svh, 41px);
+}
+.scene-0 .links {
+  margin-top: clamp(21px, 3.8svh, 50px);
+}
+.scene-6 h2 {
+  max-width: 11ch;
+}
+.progress i {
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(calc(0.06 + 0.94 * var(--complete, 0)));
+  transition: transform 0.15s linear;
+}
+.playing {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  align-items: center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #13111e;
+  border: 1px solid #b598ff44;
+  border-radius: 30px;
+  padding: 1px 7px;
+}
+.playing button {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  padding-inline: 10px;
+}
+.playing button svg {
+  color: var(--accent);
+}
+.playing button + button {
+  padding: 0 6px;
+}
+.playing button:hover {
+  color: var(--accent);
+}
+.memories {
+  min-height: clamp(310px, 23vw, 410px);
+  max-width: 52ch;
+}
+.timeline .kicker {
+  margin-bottom: clamp(25px, 4svh, 48px);
+  font: 400 clamp(12px, 0.96vw, 16px) var(--mono);
+  letter-spacing: 0.135em;
+}
+.memory time {
+  color: #b5acc8;
+  font: 500 clamp(16px, 1.3vw, 23px) var(--mono);
+}
+.memory h2 {
+  margin: 14px 0 21px;
+  font-size: clamp(40px, 4.1vw, 76px);
+  max-width: 14ch;
+  text-wrap: balance;
+}
+.memory p {
+  max-width: 45ch;
+}
+.stops {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0;
+  position: relative;
+  list-style: none;
+  margin-top: 32px;
+  max-width: 475px;
+}
+.stops li {
+  text-align: center;
+  z-index: 1;
+}
+.stops::before,
+.stops::after {
+  position: absolute;
+  content: '';
+  height: 1px;
+  background: #3b3347;
+  left: 12.5%;
+  right: 12.5%;
+  top: 8px;
+}
+.stops::after {
+  transform: scaleX(var(--phase, 0));
+  transform-origin: left;
+  background: #b892ff;
+  box-shadow: 0 0 8px #8453ff;
+}
+.stops button {
+  display: flex;
+  min-width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 0 11px;
+  font: 13px var(--mono);
+  color: #a8a6b8;
+}
+.stops button::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid #827993;
+  background: #111116;
+  transition: 0.4s;
+}
+.stops button[data-reached='true']::before {
+  background: #b79aff;
+  border-color: #b9a0ff;
+}
+.stops button[aria-pressed='true']::before {
+  background: white;
+  border-color: #c7aaff;
+  box-shadow:
+    0 0 0 5px #a576ff38,
+    0 0 20px 3px #8d4bff;
+  transform: scale(1.2);
+}
+.stops button[aria-pressed='true'],
+.stops button:hover {
+  color: #e9ddff;
+}
+@keyframes line-in {
+  from {
+    opacity: 0.05;
+    clip-path: inset(0 0 100%);
+    transform: translateY(0.48em) rotateX(-16deg);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+@keyframes lift-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.portfolio .signature span {
+  animation: line-in 0.86s cubic-bezier(0.16, 1, 0.31, 1) backwards;
+}
+.portfolio .signature span + span {
+  animation-delay: 0.11s;
+}
+.portfolio .scene-0 :is(.intro, .links, .actions) {
+  animation: lift-in 0.8s cubic-bezier(0.16, 0.8, 0.31, 1) 0.2s backwards;
+}
+.portfolio .scene-0 .links {
+  animation-delay: 0.32s;
+}
+.webgl .portfolio .memories {
+  opacity: var(--caption, 1);
+  transform: translate3d(0, var(--offset, 0px), 0);
+}
+.portfolio .selection h3,
+.portfolio .scene-4 .selection > p {
+  animation: lift-in 0.38s ease-out;
+}
+.portfolio [data-active-model] [data-node] span {
+  animation: lift-in 0.4s ease-out;
+}
+@media (max-width: 850px) {
+  .signature {
+    font-size: clamp(78px, 14vw, 112px);
+  }
+  .intro {
+    max-width: 49ch;
+    font-size: 16px;
+    margin-top: 22px;
+  }
+  .memories {
+    min-height: 287px;
+  }
+  .playing {
+    left: var(--edge);
+    transform: none;
+  }
+  .dock:has(.playing) .progress {
+    visibility: hidden;
+  }
+  .scene-0 .links {
+    margin-top: 21px;
+  }
+}
+@media (max-width: 560px) {
+  .signature {
+    font-size: clamp(62px, 16.7vw, 90px);
+  }
+  .intro {
+    font-size: 14px;
+    line-height: 1.46;
+    margin-top: 18px;
+  }
+  .scene-0 .links {
+    margin-top: 15px;
+  }
+  .scene-0 .actions {
+    margin-top: 19px;
+  }
+  .scene-0 {
+    gap: 16px;
+    padding-bottom: calc(var(--foot) + 44px);
+  }
+  .timeline .kicker {
+    margin-bottom: 21px;
+    font-size: 10.8px;
+  }
+  .narrative,
+  .selection,
+  .lab p {
+    font-size: 14px;
+    line-height: 1.53;
+  }
+  .scene-1 .narrative .secondary {
+    margin-top: 18px;
+  }
+  .scene-3 .tools {
+    min-height: 69px;
+    align-content: flex-start;
+  }
+  .scene-3 .selection {
+    min-height: 103px;
+  }
+  .scene-4 .selection {
+    min-height: 106px;
+  }
+  .memory h2 {
+    margin: 11px 0 15px;
+    font-size: clamp(29px, 8.3vw, 39px);
+  }
+  .memory p {
+    line-height: 1.54;
+    font-size: 14px;
+  }
+  .memories {
+    min-height: 238px;
+  }
+  .stops {
+    margin: 20px -3vw 0;
+  }
+  .stops button {
+    font-size: 11px;
+  }
+  .scene-2 {
+    gap: 20px;
+  }
+  .playing button {
+    font-size: 11px;
+    height: 32px;
+    gap: 7px;
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 850px) {
+  .chapter:not(.scene-0, .scene-6) .stage {
+    width: min(96vw, 42svh, 520px);
+  }
+  .project-list button {
+    padding-block: 14px;
+  }
+}
+@media (max-width: 850px) and (max-height: 820px) {
+  .chapter:not(.scene-0, .scene-6) .stage {
+    width: min(92vw, 40svh);
+  }
+  .scene-2 .memories {
+    min-height: 218px;
+  }
+  .scene-2 .stops {
+    margin-top: 16px;
+  }
+  .scene-2 .kicker {
+    margin-bottom: 12px;
+  }
+  .scene-2 .memory h2 {
+    font-size: clamp(27px, min(7.8vw, 5.4svh), 38px);
+  }
+  .scene-2 .memory p {
+    font-size: 14px;
+    line-height: 1.47;
+  }
+  .scene-2 {
+    gap: 9px;
+  }
+  .layers button {
+    padding-block: 11px;
+  }
+  .switch {
+    margin-top: 10px;
+  }
+  .project-list,
+  .tools,
+  .layers {
+    margin-top: 12px;
+  }
+  .project-list button {
+    padding-block: 10px;
+  }
+  .scene-3 .tools {
+    margin-bottom: 12px;
+  }
+  .tools button {
+    font-size: 11px;
+    padding: 7px 8px;
+  }
+  .result {
+    margin-top: 19px;
+    min-height: 77px;
+  }
+}
+@media (max-width: 850px) and (min-width: 500px) and (max-height: 980px) {
+  .chapter .key-stage {
+    width: min(87vw, 46svh);
+  }
+  .signature {
+    font-size: min(12.6vw, 10svh);
+  }
+  .chapter .memory h2 {
+    font-size: clamp(32px, 5.4vw, 40px);
+  }
+  .memory p {
+    line-height: 1.5;
+  }
+  .scene-2 .memories {
+    min-height: 233px;
+  }
+}
+@media (max-height: 680px) and (max-width: 850px) {
+  .chapter {
+    padding-block: calc(var(--head) + 5px) calc(var(--foot) + 9px);
+  }
+  .scene-0 {
+    padding-bottom: calc(var(--foot) + 35px);
+  }
+  .scene-2 {
+    gap: 5px;
+  }
+  .scene-2 .memories {
+    min-height: 211px;
+  }
+  .scene-2 .stops {
+    margin-top: 10px;
+  }
+  .scene-2 .stops button {
+    gap: 9px;
+  }
+  .scene-1 .narrative,
+  .scene-1 .narrative .secondary {
+    margin-top: 13px;
+  }
+  .scene-1 .narrative p + p {
+    margin-top: 9px;
+  }
+  .scene-1 h2 {
+    font-size: 29px;
+  }
+  .scene-0 .key-stage {
+    width: min(90vw, 46svh);
+  }
+  .scene-0 .intro {
+    margin-top: 12px;
+  }
+  .scene-0 .actions,
+  .scene-0 .links {
+    margin-top: 12px;
+  }
+  .scene-0 .signature {
+    font-size: clamp(48px, 8.5svh, 60px);
+  }
+  .scene-0 .kicker {
+    margin-bottom: 14px;
+  }
+  .scene-0 {
+    gap: 11px;
+  }
+  .chapter .panel > .kicker {
+    margin-bottom: 10px;
+  }
+  .scene-3 .tools {
+    min-height: 67px;
+    gap: 5px;
+  }
+  .scene-3 .selection,
+  .scene-4 .selection {
+    margin-top: 10px;
+    min-height: 96px;
+  }
+  .scene-3 .selection h3 {
+    font-size: 19px;
+    line-height: 1.25;
+  }
+  .selection p,
+  .narrative p,
+  .lab p {
+    font-size: 13px;
+  }
+  .project-list button {
+    font-size: 16px;
+  }
+  .project-list {
+    margin-top: 6px;
+  }
+  .switch {
+    margin-top: 6px;
+  }
+  .scene-3 .stage,
+  .scene-4 .stage {
+    width: min(88vw, 36svh);
+  }
+  .result {
+    min-height: 67px;
+    margin-top: 15px;
+  }
+  .lab .scenario {
+    margin-block: 12px;
+  }
+}
+@media (max-width: 850px) and (max-height: 610px) {
+  :root {
+    --head: 56px;
+    --foot: 46px;
+  }
+  .scene-2 .stage {
+    width: min(90vw, 35svh) !important;
+  }
+  .scene-2 .memory p {
+    font-size: 13px;
+  }
+  .scene-2 .memory h2 {
+    font-size: 25px;
+  }
+  .scene-2 .memories {
+    min-height: 198px;
+  }
+  .scene-3 .tools button {
+    font-size: 10.5px;
+    padding-inline: 6px;
+  }
+  .scene-0 .links {
+    gap: 10px;
+  }
+  .scene-0 .links .download::before {
+    margin-right: 4px;
+  }
+}
+@media (max-height: 685px) and (min-width: 851px) {
+  .memories {
+    min-height: 230px;
+  }
+  .signature {
+    font-size: 13.3svh;
+  }
+  .intro {
+    margin-top: 17px;
+    font-size: 15px;
+  }
+  .scene-0 .links,
+  .scene-0 .actions {
+    margin-top: 18px;
+  }
+  .memory h2 {
+    font-size: 42px;
+  }
+}
+@media (scripting: none) {
+  [data-track]::after {
+    display: none;
+  }
+}

@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+*.log
+.DS_Store
+.vercel/
+playwright-report/
+test-results/
+tmp/
+/documentos/
+__pycache__/

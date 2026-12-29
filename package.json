@@ -1,0 +1,38 @@
+{
+  "name": "depois-do-enter",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "preview": "node scripts/preview.mjs",
+    "lint": "eslint src tests scripts next.config.ts",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write src tests scripts *.ts *.mjs *.json !package-lock.json",
+    "stills": "node scripts/stills.mjs",
+    "test": "playwright test"
+  },
+  "engines": {
+    "node": ">=22.14"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "lucide-react": "^0.577.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "0.188.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "16.5.3",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.3"
+  }
+}
